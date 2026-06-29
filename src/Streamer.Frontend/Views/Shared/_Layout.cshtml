@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Streamer</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Streamer.Frontend.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm app-nav">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Catalogo" asp-action="Index">Streamer</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Abrir navegacao">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Catalogo" asp-action="Index">Catalogo</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Assinaturas" asp-action="Index">Planos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Playlists" asp-action="Index">Playlists</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Favoritos" asp-action="Index">Favoritos</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Conta" asp-action="Entrar">Entrar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Conta" asp-action="Cadastrar">Cadastrar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Conta" asp-action="Sair">Sair</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container app-shell">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    @{
+        var toastMensagem = ViewData["ToastMensagem"] as string;
+    }
+    @if (!string.IsNullOrWhiteSpace(toastMensagem))
+    {
+        <div class="toast-container position-fixed top-0 end-0 p-3 app-toast-container">
+            <div class="toast app-toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3500">
+                <div class="toast-body">
+                    <span>@toastMensagem</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Fechar"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <footer class="footer text-muted">
+        <div class="container">
+            &copy; 2026 - Streamer
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

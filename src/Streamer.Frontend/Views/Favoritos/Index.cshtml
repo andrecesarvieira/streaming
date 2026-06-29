@@ -1,0 +1,67 @@
+@model Streamer.Frontend.Models.FavoritosViewModel
+@{
+    ViewData["Title"] = "Favoritos";
+    ViewData["ToastMensagem"] = Model.Mensagem;
+    var musicas = Model.Musicas().ToList();
+    var bandas = Model.Bandas().ToList();
+}
+
+<section class="surface-header">
+    <div>
+        <p class="eyebrow">Favoritos</p>
+        <h1>Sua lista rapida</h1>
+        <p class="header-copy">Acompanhe as musicas e bandas marcadas no catalogo.</p>
+    </div>
+    <div class="user-chip">@Model.Usuario?.Nome</div>
+</section>
+
+<div class="dashboard-grid">
+    <section class="panel">
+        <h2>Musicas favoritas</h2>
+        @if (musicas.Count == 0)
+        {
+            <p class="muted">Nenhuma musica favoritada.</p>
+        }
+        else
+        {
+            <div class="item-list">
+                @foreach (var musica in musicas)
+                {
+                    <div class="row-item favorite-row">
+                        <div>
+                            <strong>@musica.Titulo</strong>
+                            <span>@musica.DuracaoEmSegundos s</span>
+                            <span class="favorite-label">Favoritada</span>
+                        </div>
+                        <button class="icon-command play-command" type="button" title="Simular reproducao">▶</button>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="panel">
+        <h2>Bandas favoritas</h2>
+        @if (bandas.Count == 0)
+        {
+            <p class="muted">Nenhuma banda favoritada.</p>
+        }
+        else
+        {
+            <div class="item-list">
+                @foreach (var banda in bandas)
+                {
+                    <div class="row-item favorite-row">
+                        <div>
+                            <strong>@banda.Nome</strong>
+                            <span>@banda.Descricao</span>
+                            <span class="favorite-label">Favoritada</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+</div>
+
+<a class="btn btn-primary" asp-controller="Catalogo" asp-action="Index">Voltar ao catalogo</a>

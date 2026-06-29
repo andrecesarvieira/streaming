@@ -1,0 +1,25 @@
+@Streamer.Api_HostAddress = http://localhost:5088
+
+GET {{Streamer.Api_HostAddress}}/
+Accept: application/json
+
+###
+
+GET {{Streamer.Api_HostAddress}}/api/catalogo
+Accept: application/json
+
+###
+
+GET {{Streamer.Api_HostAddress}}/api/busca?termo=Build
+Accept: application/json
+
+###
+
+POST {{Streamer.Api_HostAddress}}/api/assinaturas/assinar
+Content-Type: application/json
+
+{
+  "usuarioId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "planoAssinaturaId": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2",
+  "numeroCartaoMock": "2222"
+}

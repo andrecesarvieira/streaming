@@ -1,0 +1,25 @@
+@model Streamer.Frontend.Models.ContaViewModel
+@{
+    ViewData["Title"] = "Entrar";
+    ViewData["ToastMensagem"] = Model.Mensagem;
+}
+
+<section class="form-page">
+    <div class="panel form-panel">
+        <h1>Entrar</h1>
+        <p class="muted">Use o usuario demo ou uma conta cadastrada.</p>
+        <div class="demo-credentials">
+            <span>Usuario demo</span>
+            <strong>aluno@demo.com</strong>
+            <span>Senha</span>
+            <strong>123456</strong>
+        </div>
+        <form method="post">
+            <label>E-mail</label>
+            <input class="form-control" asp-for="Email" />
+            <label>Senha</label>
+            <input class="form-control" asp-for="Senha" type="password" value="@Model.Senha" />
+            <button class="btn btn-primary w-100" type="submit">Entrar</button>
+        </form>
+    </div>
+</section>

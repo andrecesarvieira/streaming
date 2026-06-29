@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Streamer.Application/Streamer.Application.csproj" />
+    <Project Path="src/Streamer.Domain/Streamer.Domain.csproj" />
+    <Project Path="src/Streamer.Frontend/Streamer.Frontend.csproj" />
+    <Project Path="src/Streamer.Infrastructure/Streamer.Infrastructure.csproj" />
+    <Project Path="src/Streamer.Api/Streamer.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Streamer.Tests/Streamer.Tests.csproj" />
+  </Folder>
+</Solution>

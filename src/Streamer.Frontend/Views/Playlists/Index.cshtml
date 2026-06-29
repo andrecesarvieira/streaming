@@ -1,0 +1,134 @@
+@model Streamer.Frontend.Models.PlaylistViewModel
+@{
+    ViewData["Title"] = "Playlists";
+    ViewData["ToastMensagem"] = Model.Mensagem;
+}
+
+<section class="surface-header">
+    <div>
+        <p class="eyebrow">Playlists</p>
+        <h1>Monte sua lista</h1>
+        <p class="header-copy">Crie uma playlist e associe musicas do catalogo.</p>
+    </div>
+    <div class="user-chip">@Model.Usuario?.Nome</div>
+</section>
+
+<section class="panel playlist-create">
+    <div>
+        <h2>Nova playlist</h2>
+        <p class="muted">Dê um nome para organizar suas musicas.</p>
+    </div>
+    <form class="toolbar" method="post" asp-action="Criar">
+        <input class="form-control" asp-for="Nome" placeholder="Nome da playlist" />
+        <button class="btn btn-primary" type="submit">Criar</button>
+    </form>
+</section>
+
+@if (!Model.Playlists.Any())
+{
+    <section class="panel playlist-empty">
+        <h2>Nenhuma playlist criada</h2>
+        <p class="muted">Crie a primeira playlist para começar a adicionar musicas do catalogo.</p>
+    </section>
+}
+
+<div class="playlist-grid">
+    @foreach (var playlist in Model.Playlists)
+    {
+        var musicasIds = playlist.MusicasIds.ToHashSet();
+        var musicasIncluidas = Model.Catalogo.Musicas
+            .Where(musica => musicasIds.Contains(musica.Id))
+            .ToList();
+
+        <section class="panel playlist-card">
+            <div class="playlist-heading">
+                <div>
+                    <h2>@playlist.Nome</h2>
+                    <p class="muted">@playlist.MusicasIds.Count musica(s)</p>
+                </div>
+                <div class="playlist-heading-actions">
+                    <span class="playlist-count">@playlist.MusicasIds.Count</span>
+                    <form method="post" asp-action="Excluir">
+                        <input type="hidden" name="playlistId" value="@playlist.Id" />
+                        <button class="icon-command danger-command" type="submit" title="Excluir playlist">×</button>
+                    </form>
+                </div>
+            </div>
+
+            <form class="playlist-edit-form" method="post" asp-action="Editar">
+                <input type="hidden" name="playlistId" value="@playlist.Id" />
+                <input class="form-control" name="nome" value="@playlist.Nome" aria-label="Nome da playlist" />
+                <button class="btn btn-outline-secondary" type="submit">Salvar nome</button>
+            </form>
+
+            <div class="playlist-content-grid">
+                <div class="playlist-selection">
+                    <div class="section-title-row">
+                        <h3>Musicas incluidas</h3>
+                        <span>@musicasIncluidas.Count</span>
+                    </div>
+                    @if (musicasIncluidas.Count == 0)
+                    {
+                        <p class="empty-state">Nenhuma musica incluida ainda.</p>
+                    }
+                    else
+                    {
+                        <div class="included-list">
+                            @for (var indice = 0; indice < musicasIncluidas.Count; indice++)
+                            {
+                                var musica = musicasIncluidas[indice];
+
+                                <div class="included-track">
+                                    <span class="track-number">@(indice + 1)</span>
+                                    <button class="icon-command play-command" type="button" title="Simular reproducao">▶</button>
+                                    <div>
+                                        <strong>@musica.Titulo</strong>
+                                        <span>@musica.DuracaoEmSegundos s</span>
+                                    </div>
+                                    <form method="post" asp-action="RemoverMusica">
+                                        <input type="hidden" name="playlistId" value="@playlist.Id" />
+                                        <input type="hidden" name="musicaId" value="@musica.Id" />
+                                        <button class="icon-command danger-command" type="submit" title="Remover musica">×</button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div>
+                    <div class="section-title-row">
+                        <h3 class="catalog-heading">Adicionar do catalogo</h3>
+                        <span>@Model.Catalogo.Musicas.Count musicas</span>
+                    </div>
+                    <div class="item-list catalog-list">
+                        @foreach (var musica in Model.Catalogo.Musicas)
+                        {
+                            var musicaIncluida = musicasIds.Contains(musica.Id);
+
+                            <form class="row-item @(musicaIncluida ? "playlist-added-row" : string.Empty)" method="post" asp-action="AdicionarMusica">
+                                <input type="hidden" name="playlistId" value="@playlist.Id" />
+                                <input type="hidden" name="musicaId" value="@musica.Id" />
+                                <div>
+                                    <strong>@musica.Titulo</strong>
+                                    <span>@musica.DuracaoEmSegundos s</span>
+                                </div>
+                                <div class="song-actions">
+                                    <button class="icon-command play-command" type="button" title="Simular reproducao">▶</button>
+                                    @if (musicaIncluida)
+                                    {
+                                        <button class="icon-command is-active" type="button" title="Musica ja incluida" disabled>✓</button>
+                                    }
+                                    else
+                                    {
+                                        <button class="icon-command" type="submit" title="Adicionar musica">+</button>
+                                    }
+                                </div>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+</div>

@@ -1,0 +1,100 @@
+@model Streamer.Frontend.Models.CatalogoPaginaViewModel
+@{
+    ViewData["Title"] = "Catalogo";
+    ViewData["ToastMensagem"] = Model.Mensagem;
+    var musicas = Model.Busca?.Musicas ?? Model.Catalogo.Musicas;
+    var bandas = Model.Busca?.Bandas ?? Model.Catalogo.Bandas;
+}
+
+<section class="surface-header">
+    <div>
+        <p class="eyebrow">Catalogo musical</p>
+        <h1>Bandas, albuns e musicas</h1>
+        <p class="header-copy">Explore o catalogo, busque por faixas e favorite musicas ou bandas quando estiver logado.</p>
+    </div>
+    <div class="user-chip">
+        @(Model.Usuario is null ? "Visitante" : Model.Usuario.Nome)
+    </div>
+</section>
+
+@if (Model.Usuario is not null)
+{
+    <div class="quick-strip">
+        <a class="quick-link" asp-controller="Favoritos" asp-action="Index">
+            Ver favoritos
+            <strong>@(Model.MusicasFavoritas.Count + Model.BandasFavoritas.Count)</strong>
+        </a>
+    </div>
+}
+
+<form class="toolbar" method="get" asp-controller="Catalogo" asp-action="Index">
+    <input class="form-control" name="termo" value="@Model.Termo" placeholder="Buscar bandas ou musicas" />
+    <button class="btn btn-primary" type="submit">Buscar</button>
+    <a class="btn btn-outline-secondary" asp-controller="Catalogo" asp-action="Index">Limpar</a>
+</form>
+
+<div class="dashboard-grid">
+    <section class="panel">
+        <h2>Musicas</h2>
+        <div class="item-list">
+            @foreach (var musica in musicas)
+            {
+                var favorita = Model.MusicaEstaFavoritada(musica.Id);
+                <div class="row-item @(favorita ? "favorite-row" : "")">
+                    <div>
+                        <strong>@musica.Titulo</strong>
+                        <span>@musica.DuracaoEmSegundos s</span>
+                        @if (favorita)
+                        {
+                            <span class="favorite-label">Favoritada</span>
+                        }
+                    </div>
+                    <form method="post" asp-action="FavoritarMusica">
+                        <input type="hidden" name="musicaId" value="@musica.Id" />
+                        <div class="song-actions">
+                            <button class="icon-command play-command" type="button" title="Simular reproducao">▶</button>
+                            <button class="icon-command @(favorita ? "is-active" : "")" type="submit" title="@(favorita ? "Remover dos favoritos" : "Favoritar musica")">@(favorita ? "✓" : "+")</button>
+                        </div>
+                    </form>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Bandas</h2>
+        <div class="item-list">
+            @foreach (var banda in bandas)
+            {
+                var favorita = Model.BandaEstaFavoritada(banda.Id);
+                <div class="row-item @(favorita ? "favorite-row" : "")">
+                    <div>
+                        <strong>@banda.Nome</strong>
+                        <span>@banda.Descricao</span>
+                        @if (favorita)
+                        {
+                            <span class="favorite-label">Favoritada</span>
+                        }
+                    </div>
+                    <form method="post" asp-action="FavoritarBanda">
+                        <input type="hidden" name="bandaId" value="@banda.Id" />
+                        <button class="icon-command @(favorita ? "is-active" : "")" type="submit" title="@(favorita ? "Remover dos favoritos" : "Favoritar banda")">@(favorita ? "✓" : "+")</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+
+<section class="panel full">
+    <h2>Albuns</h2>
+    <div class="album-grid">
+        @foreach (var album in Model.Catalogo.Albuns)
+        {
+            <div class="album-tile">
+                <strong>@album.Titulo</strong>
+                <span>@album.AnoLancamento</span>
+            </div>
+        }
+    </div>
+</section>

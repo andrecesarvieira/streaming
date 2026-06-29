@@ -1,0 +1,45 @@
+@model Streamer.Frontend.Models.AssinaturaViewModel
+@{
+    ViewData["Title"] = "Planos";
+    ViewData["ToastMensagem"] = Model.Mensagem;
+}
+
+<section class="surface-header">
+    <div>
+        <p class="eyebrow">Assinatura</p>
+        <h1>Escolha um plano</h1>
+        <p class="header-copy">Simulacao: o plano Individual aprova o pagamento; o Premium retorna transacao negada.</p>
+    </div>
+    <div class="user-chip">@Model.Usuario?.Nome</div>
+</section>
+
+<div class="plan-grid">
+    @foreach (var plano in Model.Planos)
+    {
+        var contratado = Model.PlanoEstaContratado(plano.Id);
+
+        <form class="panel plan-card @(contratado ? "plan-card-active" : string.Empty)" method="post" asp-action="Assinar">
+            <div class="plan-title-row">
+                <h2>@plano.Nome</h2>
+                @if (contratado)
+                {
+                    <span class="status-pill">Contratado</span>
+                }
+            </div>
+            <div class="price">R$ @plano.Preco.ToString("0.00")</div>
+            <p>@plano.Descricao</p>
+            @if (contratado)
+            {
+                <p class="plan-current-note">Este e o plano ativo da sua conta.</p>
+                <button class="btn btn-success w-100" type="button" disabled>Plano contratado</button>
+            }
+            else
+            {
+                <input type="hidden" name="PlanoAssinaturaId" value="@plano.Id" />
+                <label>Cartao mockado</label>
+                <input class="form-control" name="NumeroCartaoMock" value="0000" />
+                <button class="btn btn-primary w-100" type="submit">Assinar</button>
+            }
+        </form>
+    }
+</div>
