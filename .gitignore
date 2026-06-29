@@ -40,6 +40,7 @@ streamer.db
 .frontend.log
 .frontend.err.log
 
+
 # ASP.NET local overrides and secrets
 appsettings.Local.json
 appsettings.*.Local.json
@@ -48,3 +49,6 @@ secrets.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Documentation draft
+docs/
