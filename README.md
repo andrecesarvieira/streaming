@@ -74,7 +74,7 @@ A API aplica migrations automaticamente ao iniciar:
 
 ## Matriz das rubricas
 
-| Grupo da matriz | Pergunta da matriz em `docs/projeto.md` | Atendimento no projeto | Evidência |
+| Grupo da matriz | Critério avaliado | Atendimento no projeto | Evidência |
 |---|---|---|---|
 | 1. Desenvolvimento de sistemas web e a utilização de arquiteturas em camadas | O aluno desenvolveu a camada de apresentação da aplicação? | Sim. O frontend MVC fica em projeto separado e consome a API por HTTP. | [`Streamer.Frontend`](src/Streamer.Frontend/Streamer.Frontend.csproj), [`StreamerApiClient`](src/Streamer.Frontend/Services/StreamerApiClient.cs#L7), [`_Layout`](src/Streamer.Frontend/Views/Shared/_Layout.cshtml#L1) |
 | 1. Desenvolvimento de sistemas web e a utilização de arquiteturas em camadas | O aluno desenvolveu a camada de serviços da aplicação? | Sim. Os casos de uso ficam nos serviços da camada Application. | [`AssinaturaAplicacaoServico`](src/Streamer.Application/Servicos/AssinaturaAplicacaoServico.cs#L8), [`PlaylistAplicacaoServico`](src/Streamer.Application/Servicos/PlaylistAplicacaoServico.cs#L8), [`CatalogoAplicacaoServico`](src/Streamer.Application/Servicos/CatalogoAplicacaoServico.cs#L8) |
