@@ -41,16 +41,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Assinaturas");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("ffffffff-ffff-ffff-ffff-fffffffffff1"),
-                            Ativa = true,
-                            IniciadaEm = new DateTime(2026, 6, 29, 12, 10, 0, 0, DateTimeKind.Utc),
-                            PlanoAssinaturaId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2"),
-                            UsuarioId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
-                        });
                 });
 
             modelBuilder.Entity("Streamer.Domain.Assinaturas.Entities.PlanoAssinatura", b =>

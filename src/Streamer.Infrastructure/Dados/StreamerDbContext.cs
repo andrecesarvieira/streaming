@@ -171,16 +171,6 @@ namespace Streamer.Infrastructure.Dados
             modelBuilder.Entity<PlanoAssinatura>().OwnsOne(plano => plano.Preco).HasData(
                 new { PlanoAssinaturaId = IdsFixos.PlanoIndividual, Valor = 19.90m },
                 new { PlanoAssinaturaId = IdsFixos.PlanoPremium, Valor = 29.90m });
-
-            modelBuilder.Entity<Assinatura>().HasData(new
-            {
-                Id = IdsFixos.AssinaturaDemo,
-                UsuarioId = IdsFixos.UsuarioDemo,
-                PlanoAssinaturaId = IdsFixos.PlanoIndividual,
-                Ativa = true,
-                IniciadaEm = new DateTime(2026, 06, 29, 12, 10, 0, DateTimeKind.Utc),
-                EncerradaEm = (DateTime?)null
-            });
         }
     }
 }

@@ -29,6 +29,12 @@ Para subir sem executar os testes:
 powershell -ExecutionPolicy Bypass -File .\scripts\start-streamer.ps1 -SkipTests
 ```
 
+Para parar API e frontend:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\stop-streamer.ps1
+```
+
 O script restaura dependências, restaura ferramentas locais, executa testes, libera as portas locais e sobe:
 
 - API: `http://localhost:5088`

@@ -16,6 +16,5 @@ namespace Streamer.Infrastructure.Dados
         public static readonly Guid MusicaManhaDomingo = Guid.Parse("dddddddd-dddd-dddd-dddd-ddddddddddd5");
         public static readonly Guid PlanoIndividual = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2");
         public static readonly Guid PlanoPremium = Guid.Parse("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee3");
-        public static readonly Guid AssinaturaDemo = Guid.Parse("ffffffff-ffff-ffff-ffff-fffffffffff1");
     }
 }
