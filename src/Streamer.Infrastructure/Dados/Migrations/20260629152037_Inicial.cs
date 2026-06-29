@@ -3,8 +3,6 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
 namespace Streamer.Infrastructure.Dados.Migrations
 {
     /// <inheritdoc />
@@ -157,53 +155,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                 {
                     table.PrimaryKey("PK_Usuarios", x => x.Id);
                 });
-
-            migrationBuilder.InsertData(
-                table: "Albuns",
-                columns: new[] { "Id", "AnoLancamento", "BandaId", "Titulo" },
-                values: new object[,]
-                {
-                    { new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc1"), 2024, new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"), "Compile Again" },
-                    { new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc2"), 2025, new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"), "Stack Trace Love" },
-                    { new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc3"), 2023, new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3"), "Cidade Solar" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Bandas",
-                columns: new[] { "Id", "Descricao", "Nome" },
-                values: new object[,]
-                {
-                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"), "Rock alternativo para noites de codigo.", "The Byte Tones" },
-                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"), "Synth pop com riffs de terminal.", "Null Reference" },
-                    { new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3"), "MPB independente com arranjos modernos.", "Banda Horizonte" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Musicas",
-                columns: new[] { "Id", "AlbumId", "BandaId", "DuracaoEmSegundos", "Titulo" },
-                values: new object[,]
-                {
-                    { new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd1"), new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc1"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"), 184, "Build Verde" },
-                    { new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd2"), new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc1"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"), 201, "Hot Reload" },
-                    { new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd3"), new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc2"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"), 223, "Objeto Perdido" },
-                    { new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd4"), new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc2"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"), 198, "Noite Assincrona" },
-                    { new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd5"), new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc3"), new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3"), 216, "Manha de Domingo" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "PlanosAssinatura",
-                columns: new[] { "Id", "Descricao", "Nome", "Preco" },
-                values: new object[,]
-                {
-                    { new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee1"), "Acesso basico ao catalogo.", "Gratuito", 0m },
-                    { new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2"), "Plano individual para demonstracao.", "Individual", 19.90m },
-                    { new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee3"), "Plano premium para demonstracao.", "Premium", 29.90m }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Usuarios",
-                columns: new[] { "Id", "CriadoEm", "Nome", "Senha", "Email" },
-                values: new object[] { new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"), new DateTime(2026, 6, 29, 12, 0, 0, 0, DateTimeKind.Utc), "Aluno Demo", "123456", "aluno@demo.com" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Bandas_Nome",

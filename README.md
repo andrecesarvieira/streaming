@@ -72,6 +72,13 @@ A API aplica migrations automaticamente ao iniciar:
 
 - [`src/Streamer.Api/Program.cs`](src/Streamer.Api/Program.cs#L25-L29)
 
+As migrations foram organizadas para um banco novo:
+
+- `Inicial`: cria as tabelas, índices e estrutura do banco.
+- `SeedsIniciais`: insere os dados necessários para uso da aplicação, incluindo usuário demo, bandas, álbuns, músicas e planos de assinatura.
+
+Os seeds não ficam no `DbContext`; eles ficam em migration própria para que os dados sejam criados junto com o banco.
+
 ## Matriz das rubricas
 
 | Grupo da matriz | Critério avaliado | Atendimento no projeto | Evidência |
@@ -85,7 +92,7 @@ A API aplica migrations automaticamente ao iniciar:
 | 2. Projetar aplicativos Web com ASP.NET MVC e Web API | O aluno desenvolveu o módulo de busca de música? | Sim. A API expõe busca de bandas/músicas e o frontend chama esse endpoint. | [`CatalogoController.Buscar`](src/Streamer.Api/Controllers/CatalogoController.cs#L27), [`CatalogoAplicacaoServico.Buscar`](src/Streamer.Application/Servicos/CatalogoAplicacaoServico.cs#L24), [`StreamerApiClient.Buscar`](src/Streamer.Frontend/Services/StreamerApiClient.cs#L24) |
 | 2. Projetar aplicativos Web com ASP.NET MVC e Web API | O aluno desenvolveu o módulo de favoritar musica? | Sim. O usuário pode favoritar e remover músicas e bandas favoritas. | [`FavoritosController`](src/Streamer.Api/Controllers/FavoritosController.cs#L8), [`FavoritoAplicacaoServico`](src/Streamer.Application/Servicos/FavoritoAplicacaoServico.cs#L8), [`Catalogo/Index.cshtml`](src/Streamer.Frontend/Views/Catalogo/Index.cshtml#L49) |
 | 3. Implementar o acesso a dados utilizando o Entity Framework | O aluno criou o modelo de acesso utilizando EF? | Sim. O `DbContext` declara `DbSet`s e mapeamentos das entidades. | [`DbSet`](src/Streamer.Infrastructure/Dados/StreamerDbContext.cs#L17-L26), [`MapearUsuarios`](src/Streamer.Infrastructure/Dados/StreamerDbContext.cs#L38), [`MapearAssinaturas`](src/Streamer.Infrastructure/Dados/StreamerDbContext.cs#L77) |
-| 3. Implementar o acesso a dados utilizando o Entity Framework | O aluno utilizou migrações para criar o banco de dados? | Sim. As migrations ficam no projeto Infrastructure e são aplicadas na inicialização da API. | [`Migrations`](src/Streamer.Infrastructure/Dados/Migrations), [`InicializadorBanco`](src/Streamer.Infrastructure/Dados/InicializadorBanco.cs#L5), [`Program.cs`](src/Streamer.Api/Program.cs#L25-L29) |
+| 3. Implementar o acesso a dados utilizando o Entity Framework | O aluno utilizou migrações para criar o banco de dados? | Sim. A migration `Inicial` cria o schema e a migration `SeedsIniciais` popula os dados necessários para uso da aplicação. As migrations são aplicadas na inicialização da API. | [`Inicial`](src/Streamer.Infrastructure/Dados/Migrations/20260629152037_Inicial.cs#L11), [`SeedsIniciais`](src/Streamer.Infrastructure/Dados/Migrations/20260629152047_SeedsIniciais.cs#L11), [`InicializadorBanco`](src/Streamer.Infrastructure/Dados/InicializadorBanco.cs#L5), [`Program.cs`](src/Streamer.Api/Program.cs#L25-L29) |
 | 3. Implementar o acesso a dados utilizando o Entity Framework | O aluno utilizou utilizou o padrão repository para operações de acesso a dados? | Sim. Interfaces ficam no domínio e implementações ficam na infraestrutura. | [`IPlaylistRepository`](src/Streamer.Domain/Playlists/Repositories/IPlaylistRepository.cs#L5), [`IAssinaturaRepository`](src/Streamer.Domain/Assinaturas/Repositories/IAssinaturaRepository.cs#L5), [`PlaylistRepository`](src/Streamer.Infrastructure/Repositories/PlaylistRepository.cs#L8) |
 | 3. Implementar o acesso a dados utilizando o Entity Framework | O aluno utilizou corretamente a injeção de dependência para o acesso ao dados? | Sim. Repositories, DbContext e serviços são registrados no container. | [`AdicionarInfraestruturaStreamer`](src/Streamer.Infrastructure/InjecaoDependencia.cs#L18-L35), [`Program.cs`](src/Streamer.Api/Program.cs#L14) |
 | 4. Disponibilizar aplicativos Web no Microsoft Azure | O aluno demonstrou compreender o Microsoft Azure? | Conceitual. O projeto não usa Azure, mas documenta como ele seria usado em produção. | [Seção Azure](README.md#azure) |

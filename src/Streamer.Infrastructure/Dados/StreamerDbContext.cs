@@ -32,7 +32,6 @@ namespace Streamer.Infrastructure.Dados
             MapearAssinaturas(modelBuilder);
             MapearPlaylists(modelBuilder);
             MapearFavoritos(modelBuilder);
-            Seed(modelBuilder);
         }
 
         private static void MapearUsuarios(ModelBuilder modelBuilder)
@@ -133,44 +132,5 @@ namespace Streamer.Infrastructure.Dados
             });
         }
 
-        private static void Seed(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Usuario>().HasData(new
-            {
-                Id = IdsFixos.UsuarioDemo,
-                Nome = "Aluno Demo",
-                Senha = "123456",
-                CriadoEm = new DateTime(2026, 06, 29, 12, 0, 0, DateTimeKind.Utc)
-            });
-            modelBuilder.Entity<Usuario>().OwnsOne(usuario => usuario.Email).HasData(new
-            {
-                UsuarioId = IdsFixos.UsuarioDemo,
-                Valor = "aluno@demo.com"
-            });
-
-            modelBuilder.Entity<Banda>().HasData(
-                new { Id = IdsFixos.BandaByteTones, Nome = "The Byte Tones", Descricao = "Rock alternativo para noites de codigo." },
-                new { Id = IdsFixos.BandaNullReference, Nome = "Null Reference", Descricao = "Synth pop com riffs de terminal." },
-                new { Id = IdsFixos.BandaHorizonte, Nome = "Banda Horizonte", Descricao = "MPB independente com arranjos modernos." });
-
-            modelBuilder.Entity<Album>().HasData(
-                new { Id = IdsFixos.AlbumCompileAgain, Titulo = "Compile Again", AnoLancamento = 2024, BandaId = IdsFixos.BandaByteTones },
-                new { Id = IdsFixos.AlbumStackTraceLove, Titulo = "Stack Trace Love", AnoLancamento = 2025, BandaId = IdsFixos.BandaNullReference },
-                new { Id = IdsFixos.AlbumCidadeSolar, Titulo = "Cidade Solar", AnoLancamento = 2023, BandaId = IdsFixos.BandaHorizonte });
-
-            modelBuilder.Entity<Musica>().HasData(
-                new { Id = IdsFixos.MusicaBuildVerde, Titulo = "Build Verde", DuracaoEmSegundos = 184, BandaId = IdsFixos.BandaByteTones, AlbumId = IdsFixos.AlbumCompileAgain },
-                new { Id = IdsFixos.MusicaHotReload, Titulo = "Hot Reload", DuracaoEmSegundos = 201, BandaId = IdsFixos.BandaByteTones, AlbumId = IdsFixos.AlbumCompileAgain },
-                new { Id = IdsFixos.MusicaObjetoPerdido, Titulo = "Objeto Perdido", DuracaoEmSegundos = 223, BandaId = IdsFixos.BandaNullReference, AlbumId = IdsFixos.AlbumStackTraceLove },
-                new { Id = IdsFixos.MusicaNoiteAssincrona, Titulo = "Noite Assincrona", DuracaoEmSegundos = 198, BandaId = IdsFixos.BandaNullReference, AlbumId = IdsFixos.AlbumStackTraceLove },
-                new { Id = IdsFixos.MusicaManhaDomingo, Titulo = "Manha de Domingo", DuracaoEmSegundos = 216, BandaId = IdsFixos.BandaHorizonte, AlbumId = IdsFixos.AlbumCidadeSolar });
-
-            modelBuilder.Entity<PlanoAssinatura>().HasData(
-                new { Id = IdsFixos.PlanoIndividual, Nome = "Individual", Descricao = "Pagamento aprovado na simulacao." },
-                new { Id = IdsFixos.PlanoPremium, Nome = "Premium", Descricao = "Pagamento negado na simulacao." });
-            modelBuilder.Entity<PlanoAssinatura>().OwnsOne(plano => plano.Preco).HasData(
-                new { PlanoAssinaturaId = IdsFixos.PlanoIndividual, Valor = 19.90m },
-                new { PlanoAssinaturaId = IdsFixos.PlanoPremium, Valor = 29.90m });
-        }
     }
 }

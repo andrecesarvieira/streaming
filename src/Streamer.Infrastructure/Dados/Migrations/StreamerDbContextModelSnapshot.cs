@@ -62,20 +62,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PlanosAssinatura");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2"),
-                            Descricao = "Pagamento aprovado na simulacao.",
-                            Nome = "Individual"
-                        },
-                        new
-                        {
-                            Id = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee3"),
-                            Descricao = "Pagamento negado na simulacao.",
-                            Nome = "Premium"
-                        });
                 });
 
             modelBuilder.Entity("Streamer.Domain.Assinaturas.Entities.TransacaoPagamento", b =>
@@ -122,29 +108,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Albuns");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc1"),
-                            AnoLancamento = 2024,
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"),
-                            Titulo = "Compile Again"
-                        },
-                        new
-                        {
-                            Id = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc2"),
-                            AnoLancamento = 2025,
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"),
-                            Titulo = "Stack Trace Love"
-                        },
-                        new
-                        {
-                            Id = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc3"),
-                            AnoLancamento = 2023,
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3"),
-                            Titulo = "Cidade Solar"
-                        });
                 });
 
             modelBuilder.Entity("Streamer.Domain.Catalogo.Entities.Banda", b =>
@@ -168,26 +131,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                     b.HasIndex("Nome");
 
                     b.ToTable("Bandas");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"),
-                            Descricao = "Rock alternativo para noites de codigo.",
-                            Nome = "The Byte Tones"
-                        },
-                        new
-                        {
-                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"),
-                            Descricao = "Synth pop com riffs de terminal.",
-                            Nome = "Null Reference"
-                        },
-                        new
-                        {
-                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3"),
-                            Descricao = "MPB independente com arranjos modernos.",
-                            Nome = "Banda Horizonte"
-                        });
                 });
 
             modelBuilder.Entity("Streamer.Domain.Catalogo.Entities.Musica", b =>
@@ -215,48 +158,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                     b.HasIndex("Titulo");
 
                     b.ToTable("Musicas");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd1"),
-                            AlbumId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc1"),
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"),
-                            DuracaoEmSegundos = 184,
-                            Titulo = "Build Verde"
-                        },
-                        new
-                        {
-                            Id = new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd2"),
-                            AlbumId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc1"),
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb1"),
-                            DuracaoEmSegundos = 201,
-                            Titulo = "Hot Reload"
-                        },
-                        new
-                        {
-                            Id = new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd3"),
-                            AlbumId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc2"),
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"),
-                            DuracaoEmSegundos = 223,
-                            Titulo = "Objeto Perdido"
-                        },
-                        new
-                        {
-                            Id = new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd4"),
-                            AlbumId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc2"),
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb2"),
-                            DuracaoEmSegundos = 198,
-                            Titulo = "Noite Assincrona"
-                        },
-                        new
-                        {
-                            Id = new Guid("dddddddd-dddd-dddd-dddd-ddddddddddd5"),
-                            AlbumId = new Guid("cccccccc-cccc-cccc-cccc-ccccccccccc3"),
-                            BandaId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbb3"),
-                            DuracaoEmSegundos = 216,
-                            Titulo = "Manha de Domingo"
-                        });
                 });
 
             modelBuilder.Entity("Streamer.Domain.Favoritos.Entities.FavoritoBanda", b =>
@@ -348,15 +249,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            CriadoEm = new DateTime(2026, 6, 29, 12, 0, 0, 0, DateTimeKind.Utc),
-                            Nome = "Aluno Demo",
-                            Senha = "123456"
-                        });
                 });
 
             modelBuilder.Entity("Streamer.Domain.Assinaturas.Entities.PlanoAssinatura", b =>
@@ -376,18 +268,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("PlanoAssinaturaId");
-
-                            b1.HasData(
-                                new
-                                {
-                                    PlanoAssinaturaId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee2"),
-                                    Valor = 19.90m
-                                },
-                                new
-                                {
-                                    PlanoAssinaturaId = new Guid("eeeeeeee-eeee-eeee-eeee-eeeeeeeeeee3"),
-                                    Valor = 29.90m
-                                });
                         });
 
                     b.Navigation("Preco")
@@ -461,13 +341,6 @@ namespace Streamer.Infrastructure.Dados.Migrations
 
                             b1.WithOwner()
                                 .HasForeignKey("UsuarioId");
-
-                            b1.HasData(
-                                new
-                                {
-                                    UsuarioId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                                    Valor = "aluno@demo.com"
-                                });
                         });
 
                     b.Navigation("Email")
